@@ -1,0 +1,12 @@
+{
+  "query_ticks": [3, 6, 9, 12, 15, 18],
+  "network_prediction_weight": 0.85,
+  "constant_velocity_prediction_weight": 0.15,
+  "vehicle_change_margin_gain": 0.15,
+  "cutoff_m": 2.98,
+  "stationary_error_floor": 0.20,
+  "moving_error_floor": 0.15,
+  "speed_floor_threshold_mps": 2.0,
+  "speed_floor_scale": 2.5,
+  "speed_floor_offset_m": 0.02
+}

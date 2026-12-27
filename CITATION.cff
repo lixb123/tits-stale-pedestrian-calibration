@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "First-Alert-Constrained Stale-Track Calibration"
+message: "If you use this software, please cite the associated manuscript."
+type: software
+license: MIT
+version: 0.1.0
+date-released: 2026-12-27
+repository-code: "https://github.com/lixb123/tits-stale-pedestrian-calibration"
+authors:
+  - family-names: Li
+    given-names: Xiaobao
+    affiliation: "Harbin Institute of Technology"
+  - family-names: Zhu
+    given-names: Linxue
+    affiliation: "Shanghai Jiao Tong University"
+  - family-names: Liu
+    given-names: Jinlong
+    affiliation: "Harbin Institute of Technology"
+  - family-names: Liu
+    given-names: Xu
+    affiliation: "Harbin Institute of Technology"
+  - family-names: Wang
+    given-names: Hebin
+    affiliation: "Harbin Institute of Technology"
