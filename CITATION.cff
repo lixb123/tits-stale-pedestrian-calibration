@@ -3,8 +3,8 @@ title: "First-Alert-Constrained Stale-Track Calibration"
 message: "If you use this software, please cite the associated manuscript."
 type: software
 license: MIT
-version: 0.1.0
-date-released: 2026-12-27
+version: 0.2.0
+date-released: 2026-12-29
 repository-code: "https://github.com/lixb123/tits-stale-pedestrian-calibration"
 authors:
   - family-names: Li

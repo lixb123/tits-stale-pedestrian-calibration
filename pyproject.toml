@@ -1,6 +1,6 @@
 [project]
 name = "first-alert-constrained-calibration"
-version = "0.1.0"
+version = "0.2.0"
 description = "Public reference implementation for stale pedestrian-track warning calibration"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24"]

@@ -5,22 +5,18 @@ for the paper **Safety--Performance Frontiers for First-Alert-Constrained Calibr
 of Stale Pedestrian Tracks** submitted to IEEE Transactions on Intelligent
 Transportation Systems.
 
-The code exposes the fixed six-query clock, the frozen 0.85/0.15 predictor blend,
-the vehicle-change and forecast-disagreement margin gate, and the first-alert
-control check. It includes a small synthetic smoke test that runs without any
-research dataset.
+Version 0.2.0 implements the Uniform, Dynamic and Fusion11 decision rules.
+See [the changes](CHANGELOG.md) before upgrading. The floor selector uses
+pedestrian speed and the fusion gate multiplies two clipped factors.
 
-## Scope and data policy
+## Scope
 
-This repository does not redistribute Argoverse 2, KITTI, nuScenes, FLUID, VDC,
-SDD, openDD, PoDIUM, or any other source data. It also does not contain private
-track identifiers, raw trajectory files, or unpublished evaluation outputs. The
-paper reports the dataset versions, splits, hashes, and replay protocol. Users
-must obtain public datasets from their official sources and follow their licenses.
-
-The repository is a compact reference implementation and protocol companion. The
-full internal replay workspace used for the manuscript is not published as a data
-archive.
+The public code starts with two position histories and forecast outputs.
+It computes the eligibility screen, motion features, gated distance,
+margin, first requests and evaluation counts. Supply the network forecasts,
+projected scales, incumbent ticks and source data separately. This repository
+excludes trained network weights, source datasets, replay manifests, manuscript
+files and window-level results. See [the protocol](protocol11.md).
 
 ## Source-data links
 
@@ -53,6 +49,7 @@ source .venv/bin/activate
 # .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python smoke_test.py
+python -m unittest discover -s tests -v
 ```
 
 The smoke test prints the six query ticks, the fused prediction, the dynamic
@@ -68,13 +65,14 @@ preserves the incumbent first-alert time.
 - `protocol11.md` records the frozen replay protocol and acceptance conditions.
 - `smoke_test.py` runs a dataset-free numerical check.
 
-## Relation to the manuscript
+## API overview
 
-The public implementation is linked from the manuscript for reproducibility. It
-is intended to make the decision rule and safety constraint inspectable. It does
-not claim to replace the licensed source datasets or to reproduce the complete
-held-out tables without downloading those datasets and reconstructing the
-manifest described in the paper.
+Call `score_query` separately at each source age with the matching histories
+and forecast outputs. Stack the returned costs in chronological order along
+axis 1, then pass this (N,6) matrix and the incumbent ticks to
+`combined_first_ticks`. Use `entry_steps` only for offline scoring. The
+`summarize` function counts recovered entries among all hits. See
+[the numerical tests](tests/test_reference.py) for small synthetic examples.
 
 ## License
 

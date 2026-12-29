@@ -26,18 +26,19 @@ margin = dynamic_margin(
     base_scale=np.array([0.40]),
     fitted_margin=np.array([0.25]),
     forecast_error=np.array([0.80]),
-    vehicle_speed_mps=np.array([1.0]),
+    pedestrian_speed_mps=np.array([1.0]),
     gate=gate,
     config=cfg,
 )
 costs = warning_cost(
-    np.array([[3.20, 3.05, 2.50, 2.80, 2.90, 3.00]]),
-    margin[:, None],
+    np.array([3.20, 3.05, 2.50, 2.80, 2.90, 3.00]),
+    margin[0],
 )
 assert first_warning_tick(costs, cfg) == 9
 assert controls_unchanged(
     np.array([3, 9, 99]), np.array([3, 9, 99]), np.array([True, True, False])
 )
+assert np.isclose(gate[0], .12)
 print("smoke test passed")
 print("query_ticks:", fixed_query_ticks().tolist())
 print("fused_distance:", float(fuse_prediction(2.0, 3.0, cfg)))

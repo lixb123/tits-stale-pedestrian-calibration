@@ -1,12 +1,43 @@
 {
-  "query_ticks": [3, 6, 9, 12, 15, 18],
+  "query_ticks": [
+    3,
+    6,
+    9,
+    12,
+    15,
+    18
+  ],
   "network_prediction_weight": 0.85,
   "constant_velocity_prediction_weight": 0.15,
   "vehicle_change_margin_gain": 0.15,
   "cutoff_m": 2.98,
-  "stationary_error_floor": 0.20,
+  "stationary_error_floor": 0.2,
   "moving_error_floor": 0.15,
   "speed_floor_threshold_mps": 2.0,
   "speed_floor_scale": 2.5,
-  "speed_floor_offset_m": 0.02
+  "speed_floor_offset_m": 0.02,
+  "source_ages": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+  ],
+  "speed_source": "pedestrian",
+  "reserve": 0.1,
+  "margin_coefficients": {
+    "base": 0.25,
+    "vehicle": 0.26154169023487017,
+    "pedestrian": 0.22773841032987335,
+    "direction": 0.1,
+    "horizon": 0.5006447779668282,
+    "speed": 0.9025458338757242,
+    "bias": 0.0,
+    "ep": 0.43542111283381935,
+    "tangent": 0.0,
+    "velocity": 0.0,
+    "recent": 0.0,
+    "gap": 0.32647409680741646
+  }
 }
